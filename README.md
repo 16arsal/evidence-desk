@@ -20,6 +20,12 @@ Switch back to the first draft. Its decision still belongs to the text you actua
 
 This standalone demonstration uses authored suggestions and invented text. It illustrates a review interaction, with decisions held in memory until the page reloads. It makes no determination about real hospital policy or regulatory compliance.
 
+## When a clinician can't find a policy
+
+My work on the broader project included designing the request flow after an unanswered question or an empty library search. A clinician needs a way to ask for the missing guidance. The quality team needs enough context to triage the request, and a policy owner needs to know what to produce.
+
+I mapped the handoffs through triage, authoring and closure. The important distinction was between someone taking responsibility for the request and the clinician actually receiving an answer. I documented that flow as a proposal. The interactive review above explores the separate decision of whether a passage supports a requirement.
+
 ## Run locally
 
 Open `index.html` in a browser. The example runs entirely on the device.
