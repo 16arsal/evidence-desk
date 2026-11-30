@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Desk · Muhammad Arsal</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="https://github.com/16arsal">Muhammad Arsal</a><a href="https://github.com/16arsal/evidence-desk">Read the case study</a></header>
+<main>
+<h1>Evidence Desk</h1>
+<p class="intro">A policy search found a possible match. Compare the text, record your reasoning, then switch drafts to see which decision belongs to which wording.</p>
+<h2>Requirement</h2>
+<p>For each equipment handover, record the receiving coordinator's name and the time of transfer.</p>
+<label>Suggested passage<select id="revision"><option value="1">Handover guide · Draft 1</option><option value="2">Handover guide · Draft 2</option></select></label>
+<article><h2 id="citation"></h2><blockquote id="passage"></blockquote></article>
+<p class="status" id="status" aria-live="polite"></p>
+<form><fieldset><legend>Your review</legend>
+<label>Coverage<select id="coverage"><option value="">Choose a verdict</option><option>Partial</option><option>Covered</option><option>Missing</option></select></label>
+<p><label>Reason<textarea required id="reason" rows="2" placeholder="Which words support your decision?"></textarea></label></p>
+<button>Record decision</button>
+</fieldset></form>
+<h2>Review history</h2>
+<p id="empty">Your first decision will appear here.</p><ol id="history"></ol>
+<p>Fictional policy and requirement. This session keeps decisions in memory until you reload the page.</p>
+</main>
+<script>
+const passages = {
+  1: "Enter the receiving coordinator’s name in the handover log when transferring equipment.",
+  2: "Enter the receiving coordinator’s name and the time of transfer in the handover log."
+};
+const decisions = [];
+const revision = document.querySelector("#revision");
+const coverage = document.querySelector("#coverage");
+const reason = document.querySelector("#reason");
+coverage.required = true;
+function showRevision() {
+  const id = revision.value;
+  document.querySelector("#citation").textContent = "Draft " + id + " · Section 2";
+  document.querySelector("#passage").textContent = passages[id];
+  const previous = decisions.filter(entry => entry.id === id).pop();
+  document.querySelector("#status").textContent = previous ? "Last decision for this draft · " + previous.verdict : "Awaiting review for this draft";
+  coverage.value = previous?.verdict ?? "";
+  reason.value = previous?.note ?? "";
+  reason.setCustomValidity("");
+}
+revision.addEventListener("change", showRevision);
+reason.addEventListener("input", () => reason.setCustomValidity(""));
+document.querySelector("form").addEventListener("submit", event => {
+  event.preventDefault();
+  const note = reason.value.trim();
+  if (!note) {
+    reason.setCustomValidity("Add a reason.");
+    reason.reportValidity();
+    return;
+  }
+  const entry = { id: revision.value, verdict: coverage.value, note };
+  decisions.push(entry);
+  const row = document.createElement("li");
+  row.textContent = "Draft " + entry.id + " · " + entry.verdict + " — " + entry.note;
+  document.querySelector("#history").append(row);
+  document.querySelector("#empty").hidden = true;
+  showRevision();
+});
+showRevision();
+</script>
+</html>
