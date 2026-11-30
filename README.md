@@ -1,10 +1,8 @@
 # Evidence Desk
 
-A case study in AI-assisted policy review. A reviewer needs to answer a deceptively simple question: which words in this policy support the requirement, and what is still missing?
+A policy reviewer has a suggested match and a practical question: does the quoted passage cover every part of the requirement? In this browser demo, compare two fictional drafts, record your reasoning and revisit the decision attached to each version.
 
-In the broader project, hospital teams compare policies with applicable requirements and investigate possible gaps. A suggested match can save reading time. It can also hide an omission if a reviewer sees only a green status. The design puts the requirement, the passage and the reviewer's reasoning together.
-
-[Try the interactive review](https://16arsal.github.io/evidence-desk/)
+[Review the two drafts](https://16arsal.github.io/evidence-desk/) · [Read the product decisions](#product-decisions)
 
 ## Try a decision
 
