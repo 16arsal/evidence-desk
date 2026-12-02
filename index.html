@@ -28,22 +28,31 @@ const passages = {
   2: "Enter the receiving coordinator’s name and the time of transfer in the handover log."
 };
 const decisions = [];
+const drafts = new Map();
 const revision = document.querySelector("#revision");
 const coverage = document.querySelector("#coverage");
 const reason = document.querySelector("#reason");
 coverage.required = true;
+function saveDraft() {
+  drafts.set(revision.value, { verdict: coverage.value, note: reason.value });
+}
 function showRevision() {
   const id = revision.value;
   document.querySelector("#citation").textContent = "Draft " + id + " · Section 2";
   document.querySelector("#passage").textContent = passages[id];
   const previous = decisions.filter(entry => entry.id === id).pop();
   document.querySelector("#status").textContent = previous ? "Last decision for this draft · " + previous.verdict : "Awaiting review for this draft";
-  coverage.value = previous?.verdict ?? "";
-  reason.value = previous?.note ?? "";
+  const draft = drafts.get(id) ?? previous;
+  coverage.value = draft?.verdict ?? "";
+  reason.value = draft?.note ?? "";
   reason.setCustomValidity("");
 }
 revision.addEventListener("change", showRevision);
-reason.addEventListener("input", () => reason.setCustomValidity(""));
+coverage.addEventListener("change", saveDraft);
+reason.addEventListener("input", () => {
+  reason.setCustomValidity("");
+  saveDraft();
+});
 document.querySelector("form").addEventListener("submit", event => {
   event.preventDefault();
   const note = reason.value.trim();
@@ -54,6 +63,7 @@ document.querySelector("form").addEventListener("submit", event => {
   }
   const entry = { id: revision.value, verdict: coverage.value, note };
   decisions.push(entry);
+  drafts.delete(entry.id);
   const row = document.createElement("li");
   row.textContent = "Draft " + entry.id + " · " + entry.verdict + " — " + entry.note;
   document.querySelector("#history").append(row);
